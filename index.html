@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 求职加速包 v1 · 简历优化 / JD 匹配 / 面试题库</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--fg:#1b2230;--muted:#5b6577;--line:#dfe4ee;--accent:#2f6df6;--accent2:#eaf0ff;--ok:#16815a;--warn:#b26a00;--shadow:0 2px 12px rgba(20,32,60,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2230;--fg:#e8edf7;--muted:#a3aec2;--line:#2d384b;--accent:#7aa6ff;--accent2:#22304a;--ok:#5fd6a5;--warn:#f0b968;--shadow:0 2px 14px rgba(0,0,0,.35)}}
+html[data-theme="light"]{--bg:#f6f7fb;--card:#fff;--fg:#1b2230;--muted:#5b6577;--line:#dfe4ee;--accent:#2f6df6;--accent2:#eaf0ff;--ok:#16815a;--warn:#b26a00;--shadow:0 2px 12px rgba(20,32,60,.06)}
+html[data-theme="dark"]{--bg:#10151f;--card:#1a2230;--fg:#e8edf7;--muted:#a3aec2;--line:#2d384b;--accent:#7aa6ff;--accent2:#22304a;--ok:#5fd6a5;--warn:#f0b968;--shadow:0 2px 14px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 14px 44px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:14px 0 6px}
+.sub{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 16px;border-radius:9px;cursor:pointer;font-size:14px;font-family:inherit}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;padding:9px 16px;border-radius:9px;cursor:pointer;font-size:14px;font-family:inherit;font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.sm{padding:5px 11px;font-size:12px}
+.btn:hover{opacity:.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.panel{display:none}.panel.active{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+textarea,select{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:14px/1.6 inherit;font-family:inherit;resize:vertical}
+textarea{min-height:190px}
+select{min-height:40px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.score{font-size:26px;font-weight:800;color:var(--accent)}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
+.meter>i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;background:var(--accent2);color:var(--accent);margin:2px 4px 2px 0}
+.tag.miss{background:transparent;color:var(--warn);border:1px dashed var(--warn)}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font-size:13px}
+ol,ul{padding-left:22px;margin:6px 0}
+li{margin:6px 0}
+.q{border-bottom:1px solid var(--line);padding:12px 0}
+.q:last-child{border-bottom:0}
+.qt{font-weight:700;font-size:14px}
+.frame{font-size:13px;color:var(--muted);margin-top:6px}
+.frame b{color:var(--fg)}
+.tpl{font-size:13px;white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:8px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.wrap{padding:12px 10px 30px}textarea{min-height:140px}h1{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>AI 求职加速包 v1</h1><div class="sub">简历优化 · JD 关键词匹配 · STAR 重写 · 面试题库 · 可复制模板｜纯本地运行，不联网</div></div>
+  <button class="btn ghost sm" id="btnTheme" type="button">切换深/浅色</button>
+</header>
+<div class="tabs" role="tablist">
+  <button class="tab active" data-tab="resume" type="button">简历优化</button>
+  <button class="tab" data-tab="interview" type="button">面试题库</button>
+  <button class="tab" data-tab="templates" type="button">模板库</button>
+</div>
+
+<section class="panel active" id="panel-resume">
+  <div class="grid2">
+    <div class="card"><label for="resumeText">① 粘贴简历文本</label><textarea id="resumeText" placeholder="粘贴你的简历内容，建议包含项目/工作经历要点，每行一条…"></textarea></div>
+    <div class="card"><label for="jdText">② 粘贴目标岗位 JD</label><textarea id="jdText" placeholder="粘贴目标职位的岗位职责与任职要求…"></textarea></div>
+  </div>
+  <div class="card">
+    <div class="bar">
+      <button class="btn" id="btnAnalyze" type="button">开始分析</button>
+      <button class="btn ghost" id="btnDemo" type="button">填入示例</button>
+      <button class="btn ghost" id="btnCopyPrompt" type="button">复制 AI Prompt</button>
+      <span class="sub" id="statusMsg"></span>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card" id="scoreBox">
+      <h2>③ 关键词匹配打分</h2>
+      <div class="sub">JD 关键词在简历中出现的比例</div>
+      <div class="score" id="scoreValue">--%</div>
+      <div class="meter"><i id="scoreBar"></i></div>
+      <div id="scoreDetail" class="sub">待分析</div>
+      <div id="kwHit" style="margin-top:8px"></div>
+      <div id="kwMiss" style="margin-top:4px"></div>
+    </div>
+    <div class="card" id="adviceBox">
+      <h2>④ 修改建议</h2>
+      <div id="adviceList" class="out">待分析</div>
+    </div>
+  </div>
+  <div class="card" id="starBox">
+    <h2>⑤ STAR 重写要点</h2>
+    <div class="sub">按「情境-任务-行动-结果」把每条经历要点改写为可量化表达</div>
+    <div id="starList" class="out">待分析</div>
+  </div>
+  <div class="card" id="promptBox">
+    <h2>⑥ 可复制 Prompt（交给任意 AI 精修）</h2>
+    <div class="out" id="promptText">点击「开始分析」后生成，可一键复制给任意大模型使用。</div>
+  </div>
+</section>
+
+<section class="panel" id="panel-interview">
+  <div class="card">
+    <label for="roleSelect">选择岗位方向</label>
+    <select id="roleSelect">
+      <option value="internet">互联网（研发 / 技术）</option>
+      <option value="product">产品经理</option>
+      <option value="operation">运营</option>
+      <option value="data">数据分析</option>
+      <option value="other">其他 / 通用岗位</option>
+    </select>
+    <div class="sub" id="qCount" style="margin-top:8px"></div>
+  </div>
+  <div class="card"><h2>高频题 + 回答框架（开头-主体-收尾）</h2><div id="questionList"></div></div>
+</section>
+
+<section class="panel" id="panel-templates">
+  <div class="grid2">
+    <div class="card" id="tplResumeCard"><h2>中文简历片段模板</h2><div class="tpl" id="tplResume"></div><div class="bar"><button class="btn ghost sm" data-copy="tplResume" type="button">复制</button></div></div>
+    <div class="card" id="tplIntroCard"><h2>面试自我介绍模板</h2><div class="tpl" id="tplIntro"></div><div class="bar"><button class="btn ghost sm" data-copy="tplIntro" type="button">复制</button></div></div>
+  </div>
+  <div class="card" id="tplKeywordsCard"><h2>JD 关键词表模板</h2><div class="tpl" id="tplKeywords"></div><div class="bar"><button class="btn ghost sm" data-copy="tplKeywords" type="button">复制</button></div></div>
+</section>
+<footer>AI 求职加速包 v1 · 单文件离线工具 · 数据仅在本机浏览器处理，不会上传</footer>
+</div>
+<script>
+/* ===== 通用工具 ===== */
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  function escapeHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function copyText(text, msgEl){
+    var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);
+    if(navigator.clipboard&&!ok){try{navigator.clipboard.writeText(text);ok=true;}catch(e){}}
+    if(msgEl)msgEl.textContent=ok?'已复制到剪贴板':'复制失败，请手动选择文本复制';
+    return ok;
+  }
+  window.__util={$:$,escapeHtml:escapeHtml,copyText:copyText};
+
+  /* ===== 标签 / 主题 ===== */
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.remove('active');});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+    t.classList.add('active');
+    $('panel-'+t.getAttribute('data-tab')).classList.add('active');
+  });});
+  $('btnTheme').addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    var dark=cur==='dark'||(!cur&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+/* ===== 简历优化：关键词打分 / STAR / 建议 / Prompt ===== */
+(function(){
+  'use strict';
+  var $=window.__util.$,esc=window.__util.escapeHtml,copyText=window.__util.copyText;
+  var STOP=('的 了 和 与 在 是 有 及 或 等 为 我们 你 我 他 这 那 一个 一种 以及 通过 进行 使用 负责 参与 能够 具有 相关 工作 岗位 职位  years 年 以上 优先 熟悉 掌握 了解 具备 公司 团队 业务 能力 经验 技能 要求 职责 任职 完成 协助 制定 推动 提升 优化 数据 分析 项目').split(/\s+/);
+  var SYN={'javascript':'js','js':'javascript','人工智能':'ai','ai':'人工智能','机器学习':'ml','ml':'机器学习','数据库':'sql','mysql':'sql','sql':'数据库','项目管理':'pm','pm':'项目管理','用户体验':'ux','ux':'用户体验','前端':'frontend','后端':'backend'};
+
+  function tokenize(text){
+    var t=String(text||'').toLowerCase();
+    var raw=t.match(/[a-z0-9+#.]{2,}|[\u4e00-\u9fa5]{2,8}/g)||[];
+    var out=[];
+    raw.forEach(function(w){
+      w=w.replace(/^[^a-z0-9\u4e00-\u9fa5]+|[^a-z0-9\u4e00-\u9fa5]+$/g,'');
+      if(w.length<2||STOP.indexOf(w)>=0)return;
+      if(/^[0-9.]+$/.test(w))return;
+      out.push(w);
+    });
+    return out;
+  }
+  function norm(w){ return SYN[w]||w; }
+  function splitBlocks(text){
+    return String(text||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5+#]+/g,' ').split(/\s+/).filter(Boolean);
+  }
+  function extractKeywords(jd){
+    var cand={};
+    splitBlocks(jd).forEach(function(b){
+      if(/^[a-z0-9+#.]+$/.test(b)){
+        if(b.length>=2&&STOP.indexOf(b)<0)cand[b]=(cand[b]||0)+2;
+        return;
+      }
+      if(/^[\u4e00-\u9fa5]+$/.test(b)){
+        for(var n=2;n<=4;n++)for(var i=0;i+n<=b.length;i++){
+          var w=b.substr(i,n);
+          if(STOP.indexOf(w)<0)cand[w]=(cand[w]||0)+(n>=3?1.2:1);
+        }
+      }
+    });
+    var keys=Object.keys(cand).filter(function(w){return cand[w]>=1;});
+    keys.sort(function(a,b){return (cand[b]+b.length*0.1)-(cand[a]+a.length*0.1);});
+    var kept=[];
+    keys.forEach(function(w){
+      var covered=kept.some(function(k){return k.indexOf(w)>=0&&cand[k]>=cand[w]*0.7;});
+      if(covered)return;
+      kept=kept.filter(function(k){return !(w.indexOf(k)>=0&&cand[w]>=cand[k]*0.7);});
+      kept.push(norm(w));
+    });
+    return kept.slice(0,15);
+  }
+  function analyze(){
+    var resume=$('resumeText').value.trim(),jd=$('jdText').value.trim();
+    if(!resume||!jd){$('statusMsg').textContent='请先粘贴简历和目标 JD';return;}
+    var resumeFlat=splitBlocks(resume).join(' ');
+    var rset={};tokenize(resumeFlat).forEach(function(w){rset[norm(w)]=1;});
+    var kws=extractKeywords(jd);
+    if(!kws.length){$('statusMsg').textContent='未从 JD 中提取到有效关键词，请检查输入';return;}
+    var hit=kws.filter(function(w){return resumeFlat.indexOf(w)>=0||rset[w];}),miss=kws.filter(function(w){return !(resumeFlat.indexOf(w)>=0||rset[w]);});
+    var score=Math.round(hit.length/kws.length*100);
+    $('scoreValue').textContent=score+'%';$('scoreBar').style.width=score+'%';
+    $('scoreDetail').textContent='命中 '+hit.length+' / '+kws.length+' 个 JD 关键词'
+      +(score>=70?'｜匹配良好':score>=40?'｜仍有提升空间':'｜建议补充核心关键词');
+    $('kwHit').innerHTML='<span class="sub">已命中：</span>'+(hit.length?hit.map(function(w){return '<span class="tag">'+esc(w)+'</span>';}).join(''):'<span class="sub">无</span>');
+    $('kwMiss').innerHTML='<span class="sub">未命中：</span>'+(miss.length?miss.slice(0,15).map(function(w){return '<span class="tag miss">'+esc(w)+'</span>';}).join(''):'<span class="sub">无</span>');
+    renderStar(resume,jd);renderAdvice(resume,jd,hit,miss);renderPrompt(resume,jd,miss);
+    $('statusMsg').textContent='分析完成：匹配度 '+score+'%';
+  }
+  function renderStar(resume,jd){
+    var lines=resume.split(/[\n\r;；]+/).map(function(s){return s.trim();}).filter(function(s){return s.length>=6;});
+    if(!lines.length)lines=[resume.slice(0,120)];
+    var nums=resume.match(/\d+(\.\d+)?\s*(%|万|亿|个|人|次|天|小时|倍|元)/g)||[];
+    var out=lines.slice(0,8).map(function(line,i){
+      var core=line.replace(/^[\-•·\d.、\s]+/,'').replace(/[。；;]+$/,'');
+      var metric=nums[i%nums.length]||'（请补充量化结果，如 30%、提升 20 倍、1000 人）';
+      var hitSet={};tokenize(jd).forEach(function(w){hitSet[norm(w)]=1;});
+      var kw=tokenize(core).filter(function(w){return hitSet[w];}).slice(0,6);
+      var kwText=kw.length?('，重点覆盖 JD 关键词：'+kw.join('、')):'';
+      return '<div class="q"><div class="qt">要点 '+(i+1)+' · STAR 重写</div>'
+        +'<div class="frame"><b>情境(S)：</b>在 '+esc(core.slice(0,18))+' 相关背景下，面临业务目标与资源约束；'
+        +'<br><b>任务(T)：</b>负责 '+esc(core.slice(0,26))+'，明确交付标准与时间节点；'
+        +'<br><b>结果(R)：</b>实现 '+esc(metric)+'，并形成可复用的方法与沉淀。'
+        +'<br><b>行动(A)草稿：</b>'+esc(core)+kwText+'（建议补充「用什么方法、协同谁、如何验证」）。</div></div>';
+    }).join('');
+    $('starList').innerHTML=out||'未识别到经历要点，请按每行一条重新粘贴简历。';
+  }
+  function renderAdvice(resume,jd,hit,miss){
+    var a=[];
+    if(miss.length)a.push('补充 JD 高频关键词：'+miss.slice(0,6).join('、')+'。用真实经历自然嵌入，不要堆砌。');
+    var nums=resume.match(/\d+(\.\d+)?\s*(%|万|亿|个|人|次|天|小时|倍|元)/g)||[];
+    if(nums.length<3)a.push('量化结果不足：目前仅识别到 '+nums.length+' 处数字，建议为每段经历补充「提升百分比 / 规模 / 节省时间」等硬指标。');
+    if(resume.length<200)a.push('简历内容偏短（'+resume.length+' 字），建议扩充到 400-800 字，覆盖 3-5 段完整项目经历。');
+    a.push('每条经历按 STAR 重组：先一句话交代背景与目标，再写你做了什么，最后用数字收尾。');
+    a.push('把「负责/参与」改为「主导/交付/推动」，动词前置，删除「协助、了解、熟悉」等弱表述。');
+    a.push('针对 JD 前 3 条岗位职责，各准备一条对应经历放在简历最前面，保证 6 秒内可见匹配点。');
+    $('adviceList').innerHTML='<ol>'+a.slice(0,5).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>';
+  }
+  function renderPrompt(resume,jd,miss){
+    var p='你是一位资深招聘专家与简历顾问。请基于以下【简历】和【目标 JD】完成优化：\n\n'
+      +'【任务】\n1. 按 STAR（情境-任务-行动-结果）把每条经历改写为 2-3 条可量化要点；\n'
+      +'2. 补充这些 JD 关键词（如与经历相符）：'+(miss.slice(0,10).join('、')||'无')+'；\n'
+      +'3. 输出：匹配度评分、3-5 条修改建议、优化后的完整简历。\n\n'
+      +'【简历】\n'+resume.slice(0,4000)+'\n\n【JD】\n'+jd.slice(0,4000)+'\n\n'
+      +'【输出要求】中文，分点清晰，不虚构经历，所有数字标注为「待确认」。';
+    $('promptText').textContent=p;window.__lastPrompt=p;
+  }
+  $('btnAnalyze').addEventListener('click',analyze);
+  $('btnCopyPrompt').addEventListener('click',function(){copyText(window.__lastPrompt||'', $('statusMsg'));});
+  $('btnDemo').addEventListener('click',function(){
+    $('resumeText').value='负责用户增长项目，分析渠道数据并优化投放策略，提升转化率。\n参与数据分析平台建设，使用 SQL 完成报表开发，服务 30 名运营。\n推动会员体系改版，协调产品与设计团队，上线后复购率提升 12%。';
+    $('jdText').value='岗位职责：负责用户增长与数据分析，使用 SQL 进行投放效果评估，推动转化提升。\n任职要求：熟悉数据分析、用户增长、SQL，具备项目管理与跨部门协作能力，有 A/B 测试经验优先。';
+    $('statusMsg').textContent='示例已填入，点击「开始分析」查看结果';
+  });
+})();
+/* ===== 面试题库：5 方向 × 15 题 × 回答框架 ===== */
+(function(){
+  'use strict';
+  var $=window.__util.$,esc=window.__util.escapeHtml;
+  var base=['请做一下自我介绍。','你为什么选择我们公司/这个岗位？','你最大的优点和缺点分别是什么？','讲一件你最有成就感的项目经历。','描述一次你失败的经历及复盘。','你如何处理与同事的意见冲突？','面对高压和紧迫 deadline 你怎么安排？','你未来 3 年的职业规划是什么？','你期望的薪资范围是多少？','你还有什么问题想问我们？'];
+  var spec={
+    internet:['讲讲你最熟悉的一项技术及其底层原理。','如何定位并解决线上性能瓶颈？','解释一次你做过的系统架构设计及取舍。','如何保证代码质量与可维护性？','描述一次你主导的跨团队协作项目。'],
+    product:['你如何做需求调研与优先级排序？','讲一个你从 0 到 1 上线的功能。','如何衡量一个功能是否成功？','需求被老板/业务方临时变更你怎么处理？','你如何与研发、设计协作推进需求？'],
+    operation:['你如何制定一次活动的运营目标与节奏？','讲一个你做过的增长案例及关键指标。','内容/用户运营中如何做分层与触达？','活动数据不达预期你会怎么调整？','如何维护核心用户与社群氛围？'],
+    data:['说说你做数据分析的完整流程。','如何建立一个业务指标体系？','讲一个你用数据驱动决策的案例。','SQL 窗口函数用过哪些场景？','如何处理数据异常与口径不一致？'],
+    other:['你最看重工作的哪些方面？','快速学习一项新技能你怎么做？','举例说明你的执行力。','你如何向上汇报工作进展？','你如何看待加班与效率？']
+  };
+  var FRAME='<b>开头：</b>一句话点题，给出结论或背景（15 秒）；<br><b>主体：</b>按「背景-任务-行动-结果」讲 1 个具体案例，用数字支撑（60-90 秒）；<br><b>收尾：</b>回扣岗位要求，提炼可迁移经验（15 秒）。';
+  var hint={
+    internet:'开头：说明技术选型背景；主体：讲原理 + 踩坑 + 量化结果；收尾：沉淀成团队规范。',
+    product:'开头：明确业务目标；主体：需求来源→优先级→上线→数据结果；收尾：复盘方法论。',
+    operation:'开头：目标与资源；主体：策略→执行→数据；收尾：可复用打法。',
+    data:'开头：业务问题；主体：数据口径→方法→结论→落地；收尾：对业务的价值。',
+    other:'开头：直接回答；主体：具体场景 + 你的动作；收尾：表达学习意愿与岗位匹配。'
+  };
+  function render(){
+    var key=$('roleSelect').value,list=base.concat(spec[key]||spec.other);
+    $('qCount').textContent='当前方向共 '+list.length+' 道高频题，每题均附回答框架。';
+    $('questionList').innerHTML=list.map(function(q,i){
+      return '<div class="q"><div class="qt">'+(i+1)+'. '+esc(q)+'</div><div class="frame">'+esc(hint[key]||hint.other)+'<br>'+FRAME+'</div></div>';
+    }).join('');
+  }
+  $('roleSelect').addEventListener('change',render);
+  render();
+})();
+
+/* ===== 模板区 ===== */
+(function(){
+  'use strict';
+  var $=window.__util.$,copyText=window.__util.copyText;
+  $('tplResume').textContent='【项目经历】\n项目名称｜角色｜时间\n· 情境：项目背景与目标（一句话）\n· 任务：我负责的核心模块与交付标准\n· 行动：拆解步骤 + 使用的方法/工具 + 协作方\n· 结果：实现 XX% 提升 / 覆盖 XX 人 / 节省 XX 小时\n\n【工作经历】\n公司｜岗位｜时间\n· 主导 XX 项目，通过 XX 方法，达成 XX 结果（数字）\n· 协同 XX 团队完成 XX，交付 XX 成果';
+  $('tplIntro').textContent='面试官您好，我叫 XX，有 X 年 XX 领域经验。\n① 背景：我目前在 XX 做 XX，主要负责 XX；\n② 亮点：最近主导了 XX 项目，通过 XX 方法实现了 XX（量化结果）；\n③ 匹配：我注意到贵岗位的 XX 要求，与我的 XX 经历高度契合；\n④ 收尾：我很希望加入团队，用 XX 能力帮助业务达成 XX 目标。';
+  $('tplKeywords').textContent='| 关键词 | JD 出现次数 | 简历是否已体现 | 准备的话术要点 |\n|---|---|---|---|\n| 数据分析 | 3 | 是 | 讲 XX 项目的数据指标 |\n| SQL | 2 | 否 | 补充报表开发案例 |\n| 用户增长 | 2 | 是 | 渠道优化 + 转化提升 |\n| 项目管理 | 1 | 否 | 跨团队推进案例 |\n\n用法：把 JD 里的高频词逐一填入，未体现的词用真实经历补写，面试前按话术要点各准备 1 个案例。';
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){copyText($(b.getAttribute('data-copy')).textContent);});
+  });
+})();
+</script>
+</body>
+</html>
